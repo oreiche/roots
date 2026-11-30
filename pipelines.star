@@ -53,6 +53,20 @@ def register_pipelines():
             # add tests jobs defined by product
             jobs += defs.test_jobs(channel, "build_image")
 
+            jobs.append(job(
+                name="test_desktop_installer",
+                stage="test",
+                type="builtin",
+                call="jenkins_test",
+                args=dict(
+                    jenkins_url="https://platform-qa-jenkins.ps5.ubuntu.com",
+                    job="zazu_test_amd64",
+                    test_suite="desktop-installer",
+                    timeout=7200,
+                ),
+                deps=["build_image"],
+            ))
+
             # create and add pipeline with defined jobs
             pipelines += [
                 pipeline(
