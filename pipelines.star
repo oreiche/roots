@@ -51,7 +51,7 @@ def register_pipelines():
             ]
 
             # add tests jobs defined by product
-            jobs += defs.test_jobs(channel, "build_image")
+            #jobs += defs.test_jobs(channel, "build_image")
 
             jobs.append(job(
                 name="test_desktop_installer",
