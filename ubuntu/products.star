@@ -13,6 +13,21 @@ def products():
 def test_jobs(channel, build_job):
     jobs = [
         test_static_validation_job(name="static_validation", stage="test", deps=[build_job]),
+        # run desktop installer test (via Jenkins builtin)
+        job(
+            name="test_desktop_installer",
+            stage="test",
+            type="builtin",
+            call="jenkins_test",
+            args=dict(
+                test_suite="desktop-installer",
+                timeout=7200,
+                # manually overwrite image url and hash (until we have publicly reachable object storage URLs)
+                debug_image_url="https://releases.ubuntu.com/resolute/ubuntu-26.04-desktop-amd64.iso",
+                debug_image_hash="487f87faaf547ea30e0aba4d5b53346292571256b25333a978db1692bcee9dd2",
+            ),
+            deps=[build_job],
+        ),
     ]
 
     if channel == "release":
